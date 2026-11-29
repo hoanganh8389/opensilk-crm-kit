@@ -2,6 +2,19 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% of the common foundation ready.
+> - Reduce AI token consumption by up to 90%.
+> - Focus AI on your unique business logic.
+> - Own your code and your data.
+>
+> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Build a CRM with your AI agent. Start from a customer spine, not a blank schema.
 
 **Aim to use up to 90% fewer AI tokens than generating a CRM from scratch. Own your code. Own your customer data.**
@@ -63,6 +76,25 @@ Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `cata
 
 - Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English docs for the sources are on the roadmap.
 - Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (any business app on the core), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| **opensilk-crm-kit** (this repo) | CRM: one contact_id across channels, inbox |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->
 
 ## License
 

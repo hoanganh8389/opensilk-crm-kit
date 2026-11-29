@@ -2,6 +2,19 @@
 
 [English](README.md) · **Tiếng Việt**
 
+<!-- opensilk:value:start -->
+> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
+>
+> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
+>
+> - Bắt đầu với 90% nền móng chung đã sẵn.
+> - Giảm tới 90% token AI tiêu thụ.
+> - Dồn AI vào nghiệp vụ riêng của bạn.
+> - Làm chủ mã nguồn và dữ liệu.
+>
+> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Làm CRM cùng agent AI. Bắt đầu từ trục khách hàng, không phải từ một lược đồ trống.
 
 **Hướng tới giảm tới 90% token AI so với để AI viết CRM từ đầu. Code của bạn. Dữ liệu khách hàng của bạn.**
@@ -62,6 +75,25 @@ Nhu cầu: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `
 ## Ghi chú
 
 - Kit anh em: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (mọi app trên lõi), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+
+<!-- opensilk:ecosystem:start -->
+## Hệ sinh thái OpenSilk
+
+| Repo | Vai trò |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Bằng chứng: benchmark token và chi phí tái lập được |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
+| **opensilk-crm-kit** (repo này) | CRM: một contact_id xuyên kênh, hộp thư |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
+
+_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
+<!-- opensilk:ecosystem:end -->
 
 ## Giấy phép
 
