@@ -1,0 +1,67 @@
+# OpenSilk CRM Kit
+
+### Build a CRM with your AI agent. Start from a customer spine, not a blank schema.
+
+**Aim to use up to 90% fewer AI tokens than generating a CRM from scratch. Own your code. Own your customer data.**
+
+OpenSilk CRM Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned, verified map of what already exists for CRM work, so they reuse it instead of regenerating contacts tables, identity merging, inboxes, permissions and list screens.
+
+> **Design target, not a measured result.** "Up to 90%" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
+
+## What your agent reuses
+
+| Layer | Source (pinned) | What it gives you | Status |
+| --- | --- | --- | --- |
+| Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | modules, actions / REST / list queries, permissions, immutable identities, business documents, React shell | available / partial |
+| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) | one `contact_id` per person across every channel, append-only touch log, inbox, Contact 360, catalog | partial — early stage |
+| Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted, no code yet) |
+
+The kit is honest about gaps: open-cake is early stage (contracts and screens exist; the API + Postgres runs for the catalog, other screens still use mock data). Exact status, limits and the files to read are in [`opensilk.json`](opensilk.json).
+
+**Your agent builds** what is specific to you: sales pipeline, quotes, campaigns, channel connectors, loyalty. Receivables and invoices go to a ledger via [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
+
+## Quick start
+
+Requires Node ≥ 22.12 and git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-crm-kit.git
+cd opensilk-crm-kit
+node tools/opensilk.mjs install-skill --project ../my-crm          # your agent in my-crm now finds the skill
+node tools/opensilk.mjs plan --project ../my-crm --need contacts,omnichannel-inbox,sales-pipeline
+```
+
+Then open `my-crm` in your coding agent and ask:
+
+```text
+Build our CRM with the opensilk-crm skill. We sell furniture online and in two
+showrooms; customers reach us by chat and phone. Plan first, reuse what the kit
+pins, ask before installing or changing anything, and verify with tests.
+```
+
+The agent runs `plan`, asks for approval, vendors the pinned sources read-only (`fetch`), reads only the files the plan lists, builds your modules on `@bizcity/module-sdk`, and finishes with `verify` plus your tests.
+
+| Command | Does |
+| --- | --- |
+| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
+| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
+| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
+| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
+| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+
+Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `catalog`, `link-other-apps`, `custom-crm-module`.
+
+## Why it saves tokens
+
+- **Reuse, not regeneration**: identity, documents, permissions and screens come from tested code.
+- **Selective context**: the plan lists the few files to read; the agent does not crawl repositories.
+- **Deterministic steps**: plan, fetch and verify are scripts with JSON output, not prompts.
+
+## Notes
+
+- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English docs for the sources are on the roadmap, then a Vietnamese edition of this kit.
+- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (any business app on the core), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+
+## License
+
+This kit (docs, skills, tools) is [MIT](LICENSE). The pinned sources (open-silk, open-cake) are GPL-2.0-or-later; an application that bundles or links them must comply with the GPL. Check each source's LICENSE at the pinned commit.

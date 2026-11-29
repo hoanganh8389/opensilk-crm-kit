@@ -1,0 +1,17 @@
+{
+  "name": "opensilk-crm-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenSilk CRM Kit — build a CRM on open-silk + open-cake",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "opensilk": "./tools/opensilk.mjs"
+  },
+  "scripts": {
+    "test": "node --test tools/opensilk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
