@@ -1,0 +1,68 @@
+# OpenSilk CRM Kit
+
+[English](README.md) · **Tiếng Việt**
+
+### Làm CRM cùng agent AI. Bắt đầu từ trục khách hàng, không phải từ một lược đồ trống.
+
+**Hướng tới giảm tới 90% token AI so với để AI viết CRM từ đầu. Code của bạn. Dữ liệu khách hàng của bạn.**
+
+OpenSilk CRM Kit đưa cho Claude Code, Cursor, Codex, Gemini CLI và các agent lập trình khác một bản đồ đã ghim và đã kiểm về những gì có sẵn cho CRM, để agent dùng lại thay vì viết lại bảng khách hàng, gộp trùng người, hộp thư, phân quyền và màn danh sách.
+
+> **Mục tiêu thiết kế, chưa phải số đo.** "Tới 90%" là mục tiêu cho quy trình tương đương khi phần lớn nền CRM được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+
+## Agent dùng lại những gì
+
+| Tầng | Nguồn (đã ghim) | Có gì | Trạng thái |
+| --- | --- | --- | --- |
+| Lõi | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | module, action / REST / truy vấn danh sách, phân quyền, định danh bất biến, chứng từ, khung giao diện React | có / một phần |
+| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) | một `contact_id` cho mỗi người trên mọi kênh, sổ chạm khách chỉ thêm, hộp thư, Contact 360, danh mục hàng | một phần — giai đoạn đầu |
+| API tra cứu khách cho app khác | open-cake | `bizcity_contact@1` | kế hoạch (đã có bản nháp hợp đồng, chưa có mã) |
+
+Nói thẳng chỗ còn thiếu: open-cake đang ở giai đoạn đầu (W1). Hợp đồng và các màn đã có; API + Postgres mới chạy thật cho danh mục, các màn khác còn dữ liệu giả lập. Trạng thái, giới hạn và tệp cần đọc ghi trong [`opensilk.json`](opensilk.json).
+
+**Agent tự viết** phần riêng của bạn: phễu bán hàng, báo giá, chiến dịch, kết nối kênh, khách hàng thân thiết. Công nợ và hoá đơn ghi vào sổ kế toán qua [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
+
+## Bắt đầu nhanh
+
+Cần Node ≥ 22.12 và git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-crm-kit.git
+cd opensilk-crm-kit
+node tools/opensilk.mjs install-skill --project ../crm-cua-toi          # agent trong crm-cua-toi thấy skill
+node tools/opensilk.mjs plan --project ../crm-cua-toi --need contacts,omnichannel-inbox,sales-pipeline
+```
+
+Mở `crm-cua-toi` bằng agent và nói:
+
+```text
+Dùng skill opensilk-crm làm CRM cho chúng tôi. Chúng tôi bán nội thất online và có
+hai showroom; khách nhắn qua Zalo, Facebook và gọi điện. Lập kế hoạch trước, dùng lại
+những gì kit đã ghim, hỏi trước khi cài hay sửa gì, và kiểm bằng test.
+```
+
+Agent chạy `plan`, xin duyệt, chép các nguồn đã ghim về để đọc (`fetch`), chỉ đọc những tệp kế hoạch liệt kê, viết module trên `@bizcity/module-sdk`, rồi kết thúc bằng `verify` và test của bạn.
+
+| Lệnh | Làm gì |
+| --- | --- |
+| `plan --need a,b` | chỉ đọc: dùng lại / chưa có / tự viết / vướng |
+| `fetch [--dry-run]` | chép từng nguồn đã ghim vào `.opensilk/<id>`, chỉ đọc |
+| `deps --need a,b` | URL gói `@bizcity/*` đã ghim cho `package.json` |
+| `verify` | đúng commit, không sửa nguồn, đủ tệp, gói đúng bản, Node |
+| `install-skill` | chép skill vào `.claude/skills/` và `.agents/skills/` |
+
+Nhu cầu: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `catalog`, `link-other-apps`, `custom-crm-module`.
+
+## Vì sao tiết kiệm token
+
+- **Dùng lại, không viết lại**: định danh, chứng từ, phân quyền, màn hình lấy từ mã đã kiểm.
+- **Đọc chọn lọc**: kế hoạch chỉ ra vài tệp cần đọc; agent không lục cả repo.
+- **Bước tất định**: plan, fetch, verify là script trả JSON, không phải prompt.
+
+## Ghi chú
+
+- Kit anh em: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (mọi app trên lõi), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+
+## Giấy phép
+
+Kit này (tài liệu, skill, công cụ) dùng [MIT](LICENSE). Các nguồn đã ghim (open-silk, open-cake) dùng GPL-2.0-or-later; app nào đóng gói hoặc liên kết chúng phải tuân theo GPL. Xem LICENSE của từng nguồn ở đúng commit ghim.
