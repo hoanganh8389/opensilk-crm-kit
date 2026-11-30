@@ -7,21 +7,20 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% of the common foundation ready.
-> - Reduce AI token consumption by up to 90%.
+> - Build business software with 90% of the work already done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
-> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### Build a CRM with your AI agent. Start from a customer spine, not a blank schema.
 
-**Aim to use up to 90% fewer AI tokens than generating a CRM from scratch. Own your code. Own your customer data.**
+**Build business software with 90% of the work already done. Just add your business document.** Own your code. Own your customer data.
 
 OpenSilk CRM Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned, verified map of what already exists for CRM work, so they reuse it instead of regenerating contacts tables, identity merging, inboxes, permissions and list screens.
 
-> **Design target, not a measured result.** "Up to 90%" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
+> **Design target, not a measured result.** "90% of the work already done" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
 
 ## What your agent reuses
 
