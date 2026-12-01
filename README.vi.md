@@ -7,7 +7,7 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
+> - Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
@@ -16,11 +16,11 @@
 
 ### Làm CRM cùng agent AI. Bắt đầu từ trục khách hàng, không phải từ một lược đồ trống.
 
-**Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Dữ liệu khách hàng của bạn.
+**Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Dữ liệu khách hàng của bạn.
 
 OpenSilk CRM Kit đưa cho Claude Code, Cursor, Codex, Gemini CLI và các agent lập trình khác một bản đồ đã ghim và đã kiểm về những gì có sẵn cho CRM, để agent dùng lại thay vì viết lại bảng khách hàng, gộp trùng người, hộp thư, phân quyền và màn danh sách.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "90% công việc đã hoàn tất" là mục tiêu cho quy trình tương đương khi phần lớn nền CRM được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** "Bắt đầu với 90% đã hoàn tất" là mục tiêu cho quy trình tương đương khi phần lớn nền CRM được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Agent dùng lại những gì
 
@@ -104,7 +104,7 @@ Kit này (tài liệu, skill, công cụ) dùng [MIT](LICENSE). Các nguồn đ�
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Viết phần mềm với 90% công việc đã hoàn thành.**
+**Bắt đầu với 90% đã hoàn tất.**
 
 Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
 

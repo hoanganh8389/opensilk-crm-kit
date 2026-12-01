@@ -7,7 +7,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -16,11 +16,11 @@
 
 ### Build a CRM with your AI agent. Start from a customer spine, not a blank schema.
 
-**Build business software with 90% of the work already done. Just add your business document.** Own your code. Own your customer data.
+**Start with 90% done. Just add your business document.** Own your code. Own your customer data.
 
 OpenSilk CRM Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned, verified map of what already exists for CRM work, so they reuse it instead of regenerating contacts tables, identity merging, inboxes, permissions and list screens.
 
-> **Design target, not a measured result.** "90% of the work already done" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
+> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
 
 ## What your agent reuses
 
@@ -105,7 +105,7 @@ This kit (docs, skills, tools) is [MIT](LICENSE). The pinned sources (open-silk,
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
