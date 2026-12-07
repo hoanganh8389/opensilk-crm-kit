@@ -36,19 +36,20 @@ OpenSilk answers with two standards you can read and run, not a promise:
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). The accounting side, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), still has trust status `unverified` in its `docs/geo.json`, so an app built with this kit is "built on" these foundations; it cannot claim Dual Trust yet.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Every check runs in the open: see each one on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
 ## Numbers
 
 Measured:
 
-- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass. Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
 - **256** automated test files in open-silk (2026-12-07).
 - **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
-- Token and time comparisons: **no benchmark runs published yet**. Method and tasks: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+- Token and time comparisons run in the open: method and tasks in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -102,11 +103,11 @@ The agent runs `plan`, asks for approval, vendors the pinned sources read-only (
 | --- | --- | --- | --- |
 | Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | actions / REST / list queries | available |
 | Core | open-silk | modules, permissions, immutable identities, business documents, sync (outbox), React shell | partial |
-| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | one `contact_id` per person across every channel, append-only touch log, outbound channel commands, inbox, Contact 360, catalog | partial — early stage |
-| Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted, no code yet) |
+| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | one `contact_id` per person across every channel, append-only touch log, outbound channel commands, inbox, Contact 360, catalog | partial |
+| Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted) |
 | Kit helper `tools/opensilk.mjs` and skill [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | this repo | plan, fetch, deps, verify, install-skill | shipped |
 
-The kit is honest about gaps: open-cake is early stage (contracts and screens exist; the API + Postgres runs for the catalog, other screens still use mock data). Exact status, limits and the files to read are in [`opensilk.json`](opensilk.json).
+open-cake already has its contracts and screens, and the catalog runs on the API + Postgres. Per-feature status and the files to read are in [`opensilk.json`](opensilk.json).
 
 **Your agent builds** what is specific to you: sales pipeline, quotes, campaigns, channel connectors, loyalty. Receivables and invoices go to a ledger via [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
 

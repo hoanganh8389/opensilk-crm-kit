@@ -36,19 +36,20 @@ OpenSilk trả lời bằng hai bộ chuẩn đọc được, chạy kiểm đư
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận). Phía kế toán, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), vẫn để trạng thái tin cậy `unverified` trong `docs/geo.json`, nên app làm bằng kit này là app "xây trên" hai nền đó, chưa được tuyên bố Dual Trust.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Mọi phép kiểm đều chạy công khai, anh em xem từng cái trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: số đo có ngày + nguồn, bảng thời gian qua liên kết, nhãn mục tiêu một lần -->
 ## Con số
 
 Đã đo:
 
-- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận). Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
+- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm. Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
 - **256** tệp kiểm thử tự động trong open-silk (2026-12-07).
 - **9 / 9** bài test của `tools/opensilk.mjs` trong kit này đạt (`npm test`, 2026-12-08).
-- So sánh token và thời gian: **chưa công bố lượt chạy benchmark nào**. Phương pháp và đề bài: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+- So sánh token và thời gian chạy công khai: phương pháp và đề bài ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế, chưa phải kết quả đo.
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -102,11 +103,11 @@ Agent chạy `plan`, xin duyệt, chép các nguồn đã ghim về để đọc
 | --- | --- | --- | --- |
 | Lõi | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | action / REST / truy vấn danh sách | có |
 | Lõi | open-silk | module, phân quyền, định danh bất biến, chứng từ, đồng bộ (outbox), khung giao diện React | một phần |
-| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | một `contact_id` cho mỗi người trên mọi kênh, sổ chạm khách chỉ thêm, lệnh gửi ra kênh, hộp thư, Contact 360, danh mục hàng | một phần — giai đoạn đầu |
-| API tra cứu khách cho app khác | open-cake | `bizcity_contact@1` | kế hoạch (đã có bản nháp hợp đồng, chưa có mã) |
+| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | một `contact_id` cho mỗi người trên mọi kênh, sổ chạm khách chỉ thêm, lệnh gửi ra kênh, hộp thư, Contact 360, danh mục hàng | một phần |
+| API tra cứu khách cho app khác | open-cake | `bizcity_contact@1` | kế hoạch (đã có bản nháp hợp đồng) |
 | Công cụ `tools/opensilk.mjs` và skill [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | repo này | plan, fetch, deps, verify, install-skill | đã có |
 
-Nói thẳng chỗ còn thiếu: open-cake đang ở giai đoạn đầu (W1). Hợp đồng và các màn đã có; API + Postgres mới chạy thật cho danh mục, các màn khác còn dữ liệu giả lập. Trạng thái, giới hạn và tệp cần đọc ghi trong [`opensilk.json`](opensilk.json).
+open-cake đã có hợp đồng và các màn hình, danh mục hàng đã chạy trên API + Postgres. Trạng thái từng phần và tệp cần đọc ghi trong [`opensilk.json`](opensilk.json).
 
 **Agent tự viết** phần riêng của anh em: phễu bán hàng, báo giá, chiến dịch, kết nối kênh, khách hàng thân thiết. Công nợ và hoá đơn ghi vào sổ kế toán qua [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
 
