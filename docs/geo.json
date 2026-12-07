@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-crm-kit",
+  "derived_from": null,
+  "kind": "kit",
+  "name": "OpenSilk CRM Kit",
+  "summary": {
+    "en": "Starter kit for coding agents to build a CRM and customer-care app on OpenSilk and open-cake.",
+    "vi": "Bộ khởi tạo cho coding agent xây CRM và ứng dụng chăm sóc khách hàng trên OpenSilk và open-cake."
+  },
+  "domain": "crm",
+  "intents": [
+    "build-crm-with-ai",
+    "customer-care",
+    "agent-skills"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "build CRM with AI",
+    "customer care software"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
