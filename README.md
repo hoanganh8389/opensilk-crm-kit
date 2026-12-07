@@ -10,71 +10,45 @@
 > - Start with 90% done. Build with Dual Trust.
 > - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
 > - Own your code and your data.
->
-> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
-### Build a CRM with your AI agent. Start from a customer spine, not a blank schema.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
+### Build a CRM with AI agents. Start from a customer spine, not a blank schema.
 
 **Start with 90% done. Just add your business document.** Own your code. Own your customer data.
 
-OpenSilk CRM Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned, verified map of what already exists for CRM work, so they reuse it instead of regenerating contacts tables, identity merging, inboxes, permissions and list screens.
+Your coding agent can put a CRM on screen in an afternoon. The hard part is the same person showing up as three customers, one per channel, and a touch history nobody can trust. OpenSilk CRM Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned, checked map of what already exists for CRM work, so they reuse contacts, identity merging, inboxes, permissions and list screens instead of regenerating them. You stay in control (the agent plans and asks first), you save time and tokens, and you ship a CRM whose customer data is yours.
 
-> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where most of the CRM foundation is reused. We will publish reproducible benchmarks; until then, treat it as a target. Results depend on scope and implementation.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
+## The pain, and why Dual Trust
 
-## What your agent reuses
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. In a CRM the same failure shows up as duplicate people: one customer becomes a Zalo contact, a Facebook contact and a phone number, and nobody can say who bought what. Receivables and invoices also have to land in a real ledger, not in a CRM table.
 
-| Layer | Source (pinned) | What it gives you | Status |
-| --- | --- | --- | --- |
-| Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | modules, actions / REST / list queries, permissions, immutable identities, business documents, React shell | available / partial |
-| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) | one `contact_id` per person across every channel, append-only touch log, inbox, Contact 360, catalog | partial — early stage |
-| Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted, no code yet) |
+OpenSilk answers with two standards you can read and run, not a promise:
 
-The kit is honest about gaps: open-cake is early stage (contracts and screens exist; the API + Postgres runs for the catalog, other screens still use mock data). Exact status, limits and the files to read are in [`opensilk.json`](opensilk.json).
-
-**Your agent builds** what is specific to you: sales pipeline, quotes, campaigns, channel connectors, loyalty. Receivables and invoices go to a ledger via [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
-
-## Quick start
-
-Requires Node ≥ 22.12 and git.
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-crm-kit.git
-cd opensilk-crm-kit
-node tools/opensilk.mjs install-skill --project ../my-crm          # your agent in my-crm now finds the skill
-node tools/opensilk.mjs plan --project ../my-crm --need contacts,omnichannel-inbox,sales-pipeline
-```
-
-Then open `my-crm` in your coding agent and ask:
-
-```text
-Build our CRM with the opensilk-crm skill. We sell furniture online and in two
-showrooms; customers reach us by chat and phone. Plan first, reuse what the kit
-pins, ask before installing or changing anything, and verify with tests.
-```
-
-The agent runs `plan`, asks for approval, vendors the pinned sources read-only (`fetch`), reads only the files the plan lists, builds your modules on `@bizcity/module-sdk`, and finishes with `verify` plus your tests.
-
-| Command | Does |
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
-| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
-| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
-| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
-| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
-| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+| Security | Business standards |
+| Data integrity | Correct stock figures |
+| Permissions | Correct revenue and expenses |
+| Transaction safety | Document traceability |
+| Upgradability | Ledger reconciliation |
+| System recovery | Accounting controls |
+| SelfCheck & SelfFix | Basis for tax reports |
 
-Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `catalog`, `link-other-apps`, `custom-crm-module`.
+Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). The accounting side, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), still has trust status `unverified` in its `docs/geo.json`, so an app built with this kit is "built on" these foundations; it cannot claim Dual Trust yet.
 
-## Why it saves tokens
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
+## Numbers
 
-- **Reuse, not regeneration**: identity, documents, permissions and screens come from tested code.
-- **Selective context**: the plan lists the few files to read; the agent does not crawl repositories.
-- **Deterministic steps**: plan, fetch and verify are scripts with JSON output, not prompts.
+Measured:
 
-## Notes
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- **256** automated test files in open-silk (2026-12-07).
+- **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
+- Token and time comparisons: **no benchmark runs published yet**. Method and tasks: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English docs for the sources are on the roadmap.
-- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (any business app on the core), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -100,6 +74,55 @@ Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `cata
 <sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: quick start, commands verified in tools/opensilk.mjs -->
+## Quick start
+
+You need Node ≥ 22.12 and git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-crm-kit.git && cd opensilk-crm-kit
+node tools/opensilk.mjs install-skill --project ../my-crm          # your agent in my-crm now finds the skill
+node tools/opensilk.mjs plan --project ../my-crm --need contacts,omnichannel-inbox,sales-pipeline
+```
+
+Then open `my-crm` in your coding agent. Try this prompt:
+
+```text
+Build our CRM with the opensilk-crm skill. We sell furniture online and in two
+showrooms; customers reach us by chat and phone. Plan first, reuse what the kit
+pins, ask before installing or changing anything, and verify with tests.
+```
+
+The agent runs `plan`, asks for approval, vendors the pinned sources read-only (`fetch`), reads only the files the plan lists, builds your modules on `@bizcity/module-sdk`, and finishes with `verify` plus your tests.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: pillars with real status from opensilk.json -->
+## What is already in place
+
+| Layer | Source (pinned) | What your agent reuses | Status |
+| --- | --- | --- | --- |
+| Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | actions / REST / list queries | available |
+| Core | open-silk | modules, permissions, immutable identities, business documents, sync (outbox), React shell | partial |
+| CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | one `contact_id` per person across every channel, append-only touch log, outbound channel commands, inbox, Contact 360, catalog | partial — early stage |
+| Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted, no code yet) |
+| Kit helper `tools/opensilk.mjs` and skill [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | this repo | plan, fetch, deps, verify, install-skill | shipped |
+
+The kit is honest about gaps: open-cake is early stage (contracts and screens exist; the API + Postgres runs for the catalog, other screens still use mock data). Exact status, limits and the files to read are in [`opensilk.json`](opensilk.json).
+
+**Your agent builds** what is specific to you: sales pipeline, quotes, campaigns, channel connectors, loyalty. Receivables and invoices go to a ledger via [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit).
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills with "use it when" + sample -->
+## Skills, and when to use them
+
+| Skill | Use it when… | Try |
+| --- | --- | --- |
+| [`opensilk-crm`](skills/opensilk-crm/SKILL.md) (this kit) | you want a CRM, a customer database or a shared inbox across channels | `node tools/opensilk.mjs install-skill --project ../my-crm`, then the prompt above |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+
+Sample prompt once a skill is installed: *"Turn our order form in ./orders.xlsx into an app with the excel-to-anything skill. Read the workbook only."*
+
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem
 
@@ -114,14 +137,40 @@ Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `cata
 | **opensilk-crm-kit** (this repo) | CRM: one contact_id across channels, inbox |
 | [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app in 10 minutes |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | One Excel → one working app |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (P0: design, no code yet) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (API skeleton and pricing engine; checkout planned) |
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
+
+## Reference
+
+### Commands
+
+| Command | Does |
+| --- | --- |
+| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
+| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
+| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
+| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
+| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+
+Needs: `contacts`, `omnichannel-inbox`, `customer-care`, `sales-pipeline`, `catalog`, `link-other-apps`, `custom-crm-module`.
+
+### Why it saves tokens
+
+- **Reuse, not regeneration**: identity, documents, permissions and screens come from tested code.
+- **Selective context**: the plan lists the few files to read; the agent does not crawl repositories.
+- **Deterministic steps**: plan, fetch and verify are scripts with JSON output, not prompts.
+
+### Notes
+
+- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English docs for the sources are on the roadmap.
+- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (any business app on the core), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
 
 ## License
 
