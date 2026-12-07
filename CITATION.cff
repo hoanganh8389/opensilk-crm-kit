@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite OpenSilk CRM Kit, please cite it as below.
+title: "OpenSilk CRM Kit"
+abstract: "Starter kit for coding agents to build a CRM and customer-care app on OpenSilk and open-cake."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/opensilk-crm-kit"
+version: "0.1.0"
+date-released: "2026-12-08"
