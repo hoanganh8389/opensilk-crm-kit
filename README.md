@@ -101,7 +101,7 @@ The agent runs `plan`, asks for approval, vendors the pinned sources read-only (
 
 | Layer | Source (pinned) | What your agent reuses | Status |
 | --- | --- | --- | --- |
-| Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | actions / REST / list queries | available |
+| Core | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` | actions / REST / list queries | available |
 | Core | open-silk | modules, permissions, immutable identities, business documents, sync (outbox), React shell | partial |
 | CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | one `contact_id` per person across every channel, append-only touch log, outbound channel commands, inbox, Contact 360, catalog | partial |
 | Contact lookup API for other apps | open-cake | `bizcity_contact@1` | planned (contract drafted) |

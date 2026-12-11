@@ -101,7 +101,7 @@ Agent chạy `plan`, xin duyệt, chép các nguồn đã ghim về để đọc
 
 | Tầng | Nguồn (đã ghim) | Agent dùng lại gì | Trạng thái |
 | --- | --- | --- | --- |
-| Lõi | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | action / REST / truy vấn danh sách | có |
+| Lõi | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` | action / REST / truy vấn danh sách | có |
 | Lõi | open-silk | module, phân quyền, định danh bất biến, chứng từ, đồng bộ (outbox), khung giao diện React | một phần |
 | CRM | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | một `contact_id` cho mỗi người trên mọi kênh, sổ chạm khách chỉ thêm, lệnh gửi ra kênh, hộp thư, Contact 360, danh mục hàng | một phần |
 | API tra cứu khách cho app khác | open-cake | `bizcity_contact@1` | kế hoạch (đã có bản nháp hợp đồng) |
