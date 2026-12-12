@@ -38,6 +38,7 @@ Each source's `AGENTS.md` first, then `readFirst`, then the `read` files of reus
 
 ## 5. Build the business part
 
+- **Search the library before writing a reusable function, type, action or component** (money rounding and approval steps included): `node .opensilk/bizcity-platform/tools/library-agent.mjs search "<intent>" --release <pinned core release>`, run from the app folder. It only reads. No match: search once more with a shorter word ("approval", not "manager approves a transfer"), then check the vendored source; "not found" is not proof that the core lacks it. <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
 - One person = one `contact_id`. Every channel identity, message, tag, task, order and document hangs off it. Never create a second customer table.
 - Touches are append-only: corrections are new touches, not edits.
 - Sales pipeline, quotes, campaigns and channel connectors are `customWork`. Build them as modules on `@bizcity/module-sdk`, using core documents for quotes and orders.
