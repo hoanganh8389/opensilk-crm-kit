@@ -13,7 +13,8 @@
   "intents": [
     "build-crm-with-ai",
     "customer-care",
-    "agent-skills"
+    "agent-skills",
+    "less-rebuilding"
   ],
   "foundations": [
     {
